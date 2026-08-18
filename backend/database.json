@@ -1,0 +1,168 @@
+{
+  "metrics": {
+    "todayRevenue": 48500,
+    "revenueChange": 8,
+    "todayBookings": 24,
+    "bookingsChange": 14,
+    "pendingRequests": 3,
+    "chartData": [
+      45,
+      52,
+      38,
+      65,
+      78,
+      92,
+      85
+    ]
+  },
+  "bookings": [
+    {
+      "id": "BK001",
+      "customerName": "Rajesh Kumar",
+      "phone": "+91 9876543210",
+      "pickup": "Patna Airport",
+      "drop": "Gaya",
+      "cabType": "Sedan",
+      "fare": 2500,
+      "status": "Pending",
+      "date": "2026-08-17T17:50:03.692Z"
+    },
+    {
+      "id": "BK002",
+      "customerName": "Amit Singh",
+      "phone": "+91 8765432109",
+      "pickup": "Patna Junction",
+      "drop": "Muzaffarpur",
+      "cabType": "SUV",
+      "fare": 3200,
+      "status": "Confirmed",
+      "date": "2026-08-17T17:50:03.700Z"
+    },
+    {
+      "id": "BK003",
+      "customerName": "Neha Sharma",
+      "phone": "+91 7654321098",
+      "pickup": "Boring Road, Patna",
+      "drop": "Darbhanga",
+      "cabType": "Hatchback",
+      "fare": 2800,
+      "status": "Completed",
+      "date": "2026-08-17T17:50:03.700Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "CUST001",
+      "name": "Ravi Kumar",
+      "email": "ravi.k@example.com",
+      "phone": "9876543210",
+      "city": "Patna",
+      "totalRides": 12,
+      "lifetimeSpend": 25500,
+      "lastRoute": "Patna - Gaya",
+      "rating": 4.8,
+      "history": [
+        {
+          "date": "2026-08-10",
+          "route": "Patna - Gaya",
+          "cab": "Sedan",
+          "amount": 2500
+        },
+        {
+          "date": "2026-07-22",
+          "route": "Patna - Muzaffarpur",
+          "cab": "Ertiga",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "CUST002",
+      "name": "Anita Sharma",
+      "email": "anita.s@example.com",
+      "phone": "8765432109",
+      "city": "Muzaffarpur",
+      "totalRides": 5,
+      "lifetimeSpend": 12000,
+      "lastRoute": "Patna Airport - Muzaffarpur",
+      "rating": 4.5,
+      "history": [
+        {
+          "date": "2026-08-15",
+          "route": "Patna Airport - Muzaffarpur",
+          "cab": "Ertiga",
+          "amount": 2000
+        }
+      ]
+    }
+  ],
+  "drivers": [
+    {
+      "id": "DRV001",
+      "name": "Ramesh Kumar",
+      "vehicle": "Maruti Dzire (BR 01 PA 1234)",
+      "phone": "9988776655",
+      "location": "Patna Junction",
+      "status": "Available",
+      "trips": 412,
+      "rating": "4.9/5"
+    },
+    {
+      "id": "DRV002",
+      "name": "Ajay Singh",
+      "vehicle": "Toyota Innova (BR 01 AB 5678)",
+      "phone": "8877665544",
+      "location": "En route to Gaya",
+      "status": "On Trip",
+      "trips": 834,
+      "rating": "4.8/5"
+    },
+    {
+      "id": "DRV003",
+      "name": "Iqbal Ansari",
+      "vehicle": "Ertiga (BR 01 XY 9012)",
+      "phone": "7766554433",
+      "location": "Danapur Station",
+      "status": "Available",
+      "trips": 256,
+      "rating": "5.0/5"
+    }
+  ],
+  "routes": [
+    {
+      "id": "RT001",
+      "name": "Patna to Gaya",
+      "distance": 105,
+      "sedanFare": 2500,
+      "suvFare": 3200,
+      "innovaFare": 3500
+    },
+    {
+      "id": "RT002",
+      "name": "Patna to Muzaffarpur",
+      "distance": 75,
+      "sedanFare": 2000,
+      "suvFare": 2600,
+      "innovaFare": 3000
+    },
+    {
+      "id": "RT003",
+      "name": "Patna to Darbhanga",
+      "distance": 140,
+      "sedanFare": 3000,
+      "suvFare": 3800,
+      "innovaFare": 4200
+    }
+  ],
+  "settings": {
+    "agencyName": "Shree Shyam Tours & Travels",
+    "phone": "+91 70614 20763",
+    "email": "info@shreeshyamtravels.com",
+    "gstin": "10IBKPK5574A1ZV",
+    "address": "Patna, Bihar",
+    "nightAllowance": 300,
+    "tollPolicy": "Tolls & state taxes are extra as applicable.",
+    "whatsappNumber": "+91 70614 20763",
+    "password": "admin"
+  }
+}

@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Shyam Travels Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        if (localStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        
+        function handleLogout(event) {
+            if(event) event.preventDefault();
+            localStorage.removeItem('adminLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-transition { transition: all 0.3s ease; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.25); }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-view.block { animation: fadeInSlide 0.4s ease-out forwards; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="bg-slate-900 text-white w-64 flex-shrink-0 hidden md:flex flex-col sidebar-transition">
+        <div class="p-6 flex items-center justify-center border-b border-slate-700">
+            <h1 class="text-xl font-bold tracking-wider text-center text-amber-500">Shree Shyam <br><span class="text-white text-sm font-medium">Travels Admin</span></h1>
+        </div>
+        <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto" id="sidebar-nav">
+            <a href="#" data-target="overview" class="sidebar-link flex items-center space-x-3 bg-amber-500 text-white px-4 py-3 rounded-lg shadow-md transition-colors font-bold" onclick="switchTab('overview')">
+                <i class="fas fa-tachometer-alt w-5 text-center"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" data-target="bookings" class="sidebar-link flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg transition-colors font-medium" onclick="switchTab('bookings')">
+                <i class="fas fa-calendar-check w-5 text-center"></i>
+                <span>Live Bookings</span>
+            </a>
+            <a href="#" data-target="customers" class="sidebar-link flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg transition-colors font-medium" onclick="switchTab('customers')">
+                <i class="fa-solid fa-users w-5 text-center"></i>
+                <span>Customers</span>
+            </a>
+            <a href="#" data-target="fleet" class="sidebar-link flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg transition-colors font-medium" onclick="switchTab('fleet')">
+                <i class="fas fa-car w-5 text-center"></i>
+                <span>Fleet & Drivers</span>
+            </a>
+            <a href="#" data-target="rates" class="sidebar-link flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg transition-colors font-medium" onclick="switchTab('rates')">
+                <i class="fas fa-map-marked-alt w-5 text-center"></i>
+                <span>Route Rates</span>
+            </a>
+            <a href="#" data-target="settings" class="sidebar-link flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg transition-colors font-medium" onclick="switchTab('settings')">
+                <i class="fas fa-cog w-5 text-center"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-700">
+            <a href="index.html" class="flex items-center space-x-3 text-slate-400 hover:text-white transition-colors px-4 py-2">
+                <i class="fas fa-arrow-left w-5 text-center"></i>
+                <span class="font-medium">Back to Website</span>
+            </a>
+            <a href="#" onclick="handleLogout(event)" class="flex items-center space-x-3 text-red-400 hover:text-red-300 transition-colors px-4 py-2 mt-2">
+                <i class="fas fa-sign-out-alt w-5 text-center"></i>
+                <span class="font-medium">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Topbar -->
+        <header class="bg-white shadow-sm z-10 p-4 flex justify-between items-center">
+            <div class="flex items-center md:hidden">
+                <button class="text-slate-500 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <div class="hidden md:flex items-center w-1/3 relative">
+                <span class="absolute left-3 top-2.5 text-slate-400"><i class="fas fa-search"></i></span>
+                <input type="text" id="globalSearch" placeholder="Search everywhere..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <button onclick="document.getElementById('addBookingModal').classList.remove('hidden')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-colors hidden md:flex items-center">
+                    <i class="fas fa-plus mr-2"></i>New Manual Booking
+                </button>
+                <div class="hidden md:flex items-center space-x-2">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="text-sm font-medium text-slate-500">System Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-slate-100 scroll-smooth">
+            
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-view block">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Overview</h2>
+                <!-- Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500 mb-1">Today's Bookings</p>
+                                <h3 class="text-2xl font-bold text-slate-900"><span id="kpiBookings">0</span> Rides</h3>
+                                <p class="text-xs text-green-600 mt-1 font-medium flex items-center"><i class="fas fa-arrow-up mr-1"></i><span id="kpiBookingsChange">0</span>% vs yesterday</p>
+                            </div>
+                            <div class="p-3 bg-blue-50 text-blue-600 rounded-lg"><i class="fas fa-car-side text-xl"></i></div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500 mb-1">Active Drivers</p>
+                                <h3 class="text-2xl font-bold text-slate-900"><span id="kpiActiveDrivers">0</span> / <span id="kpiTotalDrivers">0</span> <span class="text-lg font-medium text-slate-500 ml-1">Online</span></h3>
+                            </div>
+                            <div class="p-3 bg-green-50 text-green-600 rounded-lg"><i class="fas fa-id-card text-xl"></i></div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500 mb-1">Today's Revenue</p>
+                                <h3 class="text-2xl font-bold text-slate-900">₹<span id="kpiRevenue">0</span></h3>
+                                <p class="text-xs text-green-600 mt-1 font-medium flex items-center"><i class="fas fa-arrow-up mr-1"></i><span id="kpiRevenueChange">0</span>% vs yesterday</p>
+                            </div>
+                            <div class="p-3 bg-amber-50 text-amber-500 rounded-lg"><i class="fas fa-rupee-sign text-xl"></i></div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-200 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500 mb-1">Pending Requests</p>
+                                <h3 class="text-2xl font-bold text-slate-900"><span id="kpiPending">0</span></h3>
+                                <p class="text-xs text-red-500 mt-1 font-medium flex items-center"><i class="fas fa-circle mr-1" style="font-size: 8px;"></i>Requires Action</p>
+                            </div>
+                            <div class="p-3 bg-red-50 text-red-600 rounded-lg"><i class="fas fa-bell text-xl"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics and Popular Routes -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Analytics -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">Weekly Trips Trend</h3>
+                        <div class="relative h-64 w-full">
+                            <canvas id="analyticsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Popular Route Fares -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">Popular Route Fares</h3>
+                        <div class="space-y-3">
+                            <!-- Route 1 -->
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200 card-hover" onclick="prefillBooking('Patna', 'Gaya', 2500)">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm">Patna to Gaya</p>
+                                        <p class="text-xs text-slate-500">Approx. 105 km</p>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-slate-900">₹2,500</div>
+                            </div>
+                            <!-- Route 2 -->
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200 card-hover" onclick="prefillBooking('Patna', 'Muzaffarpur', 2000)">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm">Patna to Muzaffarpur</p>
+                                        <p class="text-xs text-slate-500">Approx. 75 km</p>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-slate-900">₹2,000</div>
+                            </div>
+                            <!-- Route 3 -->
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200 card-hover" onclick="prefillBooking('Patna', 'Darbhanga', 3200)">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm">Patna to Darbhanga</p>
+                                        <p class="text-xs text-slate-500">Approx. 140 km</p>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-slate-900">₹3,200</div>
+                            </div>
+                            <!-- Route 4 -->
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200 card-hover" onclick="prefillBooking('Patna', 'Bhagalpur', 4500)">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm">Patna to Bhagalpur</p>
+                                        <p class="text-xs text-slate-500">Approx. 220 km</p>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-slate-900">₹4,500</div>
+                            </div>
+                            <!-- Route 5 -->
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200 card-hover" onclick="prefillBooking('Patna', 'Rajgir / Nalanda', 2800)">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm">Patna to Rajgir / Nalanda</p>
+                                        <p class="text-xs text-slate-500">Approx. 100 km</p>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-slate-900">₹2,800</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Overview -->
+
+            <!-- Bookings Tab -->
+            <div id="bookings" class="tab-view hidden">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Live Bookings</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+                    <div class="p-4 border-b border-slate-200 flex justify-between items-center">
+                        <div class="relative w-full max-w-sm">
+                            <span class="absolute left-3 top-2.5 text-slate-400"><i class="fas fa-search"></i></span>
+                            <input type="text" id="searchBookings" onkeyup="filterTable('searchBookings', 'bookingsTableBody')" placeholder="Search bookings..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                                    <th class="p-4 font-medium">Customer</th>
+                                    <th class="p-4 font-medium">Route</th>
+                                    <th class="p-4 font-medium">Cab Type</th>
+                                    <th class="p-4 font-medium">Fare</th>
+                                    <th class="p-4 font-medium">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-slate-200" id="bookingsTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> <!-- End Bookings -->
+
+            <!-- Customers Tab -->
+            <div id="customers" class="tab-view hidden">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Customer Management</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+                    <div class="p-4 border-b border-slate-200">
+                        <div class="relative w-full max-w-sm">
+                            <span class="absolute left-3 top-2.5 text-slate-400"><i class="fas fa-search"></i></span>
+                            <input type="text" id="searchCustomers" onkeyup="filterTable('searchCustomers', 'customersTableBody')" placeholder="Search customers..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                                    <th class="p-4 font-medium">Customer Profile</th>
+                                    <th class="p-4 font-medium">Contact</th>
+                                    <th class="p-4 font-medium">Base City</th>
+                                    <th class="p-4 font-medium">Stats</th>
+                                    <th class="p-4 font-medium text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-slate-200" id="customersTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> <!-- End Customers -->
+
+            <!-- Fleet Tab -->
+            <div id="fleet" class="tab-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Fleet & Drivers</h2>
+                    <button onclick="document.getElementById('addDriverModal').classList.remove('hidden')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fas fa-plus mr-2"></i>Add Driver</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="fleetContainer">
+                    <!-- Populated via JS -->
+                </div>
+            </div> <!-- End Fleet -->
+
+            <!-- Route Rates Tab -->
+            <div id="rates" class="tab-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Route Rates</h2>
+                    <button onclick="document.getElementById('addRouteModal').classList.remove('hidden')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm flex items-center">
+                        <i class="fas fa-plus mr-2"></i>Add New Route
+                    </button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+                    <div class="p-4 border-b border-slate-200">
+                        <div class="relative w-full max-w-sm">
+                            <span class="absolute left-3 top-2.5 text-slate-400"><i class="fas fa-search"></i></span>
+                            <input type="text" id="searchRoutes" onkeyup="filterTable('searchRoutes', 'routesTableBody')" placeholder="Search routes by city name..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                                    <th class="p-4 font-medium">Route Name</th>
+                                    <th class="p-4 font-medium">Distance (Approx. KM)</th>
+                                    <th class="p-4 font-medium">Sedan Fare</th>
+                                    <th class="p-4 font-medium">SUV Fare</th>
+                                    <th class="p-4 font-medium">Premium / Innova Fare</th>
+                                    <th class="p-4 font-medium text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-slate-200" id="routesTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> <!-- End Route Rates -->
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-view hidden">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Settings</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 max-w-4xl">
+                    <form id="settingsForm" class="space-y-8" onsubmit="saveSettings(event)">
+                        <!-- General Agency Info -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">General Agency Info</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Agency Name</label>
+                                    <input type="text" id="setAgencyName" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Official Phone Number</label>
+                                    <input type="text" id="setPhone" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Official Email</label>
+                                    <input type="email" id="setEmail" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tax & Legal -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">Tax & Legal</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">GSTIN Number</label>
+                                    <input type="text" id="setGstin" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Registered Office Address</label>
+                                    <input type="text" id="setAddress" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trip Operational Rules -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">Trip Operational Rules</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Night Allowance / Driver Charge (₹)</label>
+                                    <input type="number" id="setNightAllowance" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">WhatsApp Alert Number</label>
+                                    <input type="text" id="setWhatsapp" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Toll & State Tax Policy Note</label>
+                                    <input type="text" id="setTollPolicy" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Security -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">Admin Security</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Current Password</label>
+                                    <input type="password" id="setCurrPass" placeholder="Leave blank to keep unchanged" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">New Admin Password</label>
+                                    <input type="password" id="setNewPass" placeholder="Leave blank to keep unchanged" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex justify-end">
+                            <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-lg font-bold shadow-md transition-colors flex items-center">
+                                <i class="fas fa-save mr-2"></i> Save Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div> <!-- End Settings -->
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- View History Modal -->
+    <div id="historyModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200 bg-slate-50">
+                <h3 class="text-xl font-bold text-slate-900">Ride History</h3>
+                <button onclick="document.getElementById('historyModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-96 overflow-y-auto">
+                <ul class="space-y-4" id="historyList">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Booking Modal -->
+    <div id="addBookingModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200 bg-slate-50">
+                <h3 class="text-xl font-bold text-slate-900">New Manual Booking</h3>
+                <button onclick="document.getElementById('addBookingModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="formAddBooking" class="p-6 space-y-4" onsubmit="submitNewBooking(event)">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Customer Name</label>
+                    <input type="text" id="bookingName" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Phone</label>
+                    <input type="tel" id="bookingPhone" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Pickup City</label>
+                        <input type="text" id="bookingPickup" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Drop City</label>
+                        <input type="text" id="bookingDrop" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Cab Type</label>
+                        <select id="bookingCab" class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                            <option value="Sedan">Sedan</option>
+                            <option value="Ertiga">Ertiga</option>
+                            <option value="Innova">Innova</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Amount (₹)</label>
+                        <input type="number" id="bookingAmount" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg font-medium">Create Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Driver Modal -->
+    <div id="addDriverModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200 bg-slate-50 shrink-0">
+                <h3 class="text-xl font-bold text-slate-900">Add New Driver</h3>
+                <button onclick="document.getElementById('addDriverModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto p-6 flex-1">
+                <form id="formAddDriver" class="space-y-4" onsubmit="submitNewDriver(event)">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Driver Full Name</label>
+                        <input type="text" id="newDriverName" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Contact Mobile Number</label>
+                        <input type="tel" id="newDriverPhone" pattern="[0-9]{10}" placeholder="10-digit number" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Vehicle Model</label>
+                            <input type="text" id="newDriverVehicle" placeholder="e.g. Maruti Dzire" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+                            <select id="newDriverCategory" class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                                <option value="Sedan">Sedan</option>
+                                <option value="SUV">SUV</option>
+                                <option value="Hatchback">Hatchback</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Vehicle Registration No.</label>
+                        <input type="text" id="newDriverRegistration" placeholder="e.g. BR 01 PA 4321" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Base Stand / City</label>
+                        <input type="text" id="newDriverLocation" placeholder="e.g. Patna Junction" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Driving License (DL) No.</label>
+                        <input type="text" id="newDriverDL" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Initial Duty Status</label>
+                        <select id="newDriverStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none">
+                            <option value="Available">Available</option>
+                            <option value="On Trip">On Trip</option>
+                            <option value="Off Duty">Off Duty</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end pt-4">
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg font-medium">Save Driver</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Driver Profile Modal -->
+    <div id="viewDriverModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden relative">
+            <button onclick="document.getElementById('viewDriverModal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 bg-slate-100 rounded-full w-8 h-8 flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6">
+                <div class="flex flex-col items-center text-center border-b border-slate-200 pb-6 mb-6 mt-2">
+                    <div class="w-24 h-24 rounded-full bg-slate-800 text-white flex items-center justify-center text-4xl font-bold mb-4" id="vDriverAvatar">
+                        A
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900" id="vDriverName">Driver Name</h3>
+                    <p class="text-slate-500 font-medium mb-2" id="vDriverPhone">+91 0000000000</p>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-amber-100 text-amber-600 px-3 py-1 rounded-full text-sm font-bold shadow-sm" id="vDriverRating">4.9 ★</span>
+                        <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-sm font-medium" id="vDriverTrips">0 Trips</span>
+                    </div>
+                    <div class="flex space-x-3 mt-4 w-full justify-center">
+                        <a href="#" id="vCallBtn" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg font-medium flex items-center transition-colors">
+                            <i class="fas fa-phone mr-2"></i> Call
+                        </a>
+                        <a href="#" id="vWaBtn" target="_blank" class="bg-green-50 text-green-600 hover:bg-green-100 px-4 py-2 rounded-lg font-medium flex items-center transition-colors">
+                            <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="space-y-4 text-sm">
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg">
+                        <span class="text-slate-500 font-medium">Duty Status</span>
+                        <select id="vDriverStatusToggle" onchange="updateDriverStatus(this.value)" class="border border-slate-300 rounded px-2 py-1 outline-none font-bold bg-white text-slate-700">
+                            <option value="Available">Available</option>
+                            <option value="On Trip">On Trip</option>
+                            <option value="Off Duty">Off Duty</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                        <span class="text-slate-500 font-medium">Vehicle</span>
+                        <span class="font-bold text-slate-900" id="vDriverVehicle">Model</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                        <span class="text-slate-500 font-medium">Plate Number</span>
+                        <span class="font-bold text-slate-900" id="vDriverReg">N/A</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                        <span class="text-slate-500 font-medium">Assigned Stand</span>
+                        <span class="font-bold text-slate-900" id="vDriverLocation">Location</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-500 font-medium">DL Number</span>
+                        <span class="font-bold text-slate-900" id="vDriverDL">N/A</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-y-20 opacity-0 z-50">
+        <span id="toastMsg" class="font-medium">Success!</span>
+    </div>
+
+    <!-- Add Route Modal -->
+    <div id="addRouteModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200 bg-slate-50">
+                <h3 class="text-xl font-bold text-slate-900">Add New Route</h3>
+                <button onclick="document.getElementById('addRouteModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="formAddRoute" class="p-6 space-y-4" onsubmit="submitNewRoute(event)">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Route Name</label>
+                    <input type="text" id="newRouteName" placeholder="e.g. Patna to Bhagalpur" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Distance (km)</label>
+                    <input type="number" id="newRouteDistance" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Sedan Fare (₹)</label>
+                        <input type="number" id="newRouteSedan" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">SUV Fare (₹)</label>
+                        <input type="number" id="newRouteSUV" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Innova Fare (₹)</label>
+                        <input type="number" id="newRouteInnova" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors">Add Route</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Route Modal -->
+    <div id="editRouteModal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200 bg-slate-50">
+                <h3 class="text-xl font-bold text-slate-900">Edit Route Rates</h3>
+                <button onclick="document.getElementById('editRouteModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="formEditRoute" class="p-6 space-y-4" onsubmit="submitEditRoute(event)">
+                <input type="hidden" id="editRouteId">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Route Name</label>
+                    <input type="text" id="editRouteName" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Distance (km)</label>
+                    <input type="number" id="editRouteDistance" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Sedan Fare (₹)</label>
+                        <input type="number" id="editRouteSedan" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">SUV Fare (₹)</label>
+                        <input type="number" id="editRouteSUV" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Innova Fare (₹)</label>
+                        <input type="number" id="editRouteInnova" required class="w-full border border-slate-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Dummy Data Fallback
+        const defaultData = {
+            metrics: {
+                todayBookings: 45, activeDrivers: 18, totalDrivers: 25, todayRevenue: 35000, pendingRequests: 4,
+                chartData: [12, 19, 15, 25, 22, 30, 28]
+            },
+            bookings: [
+                { id: 'B01', customerName: 'Ravi Kumar', phone: '9876543210', pickup: 'Patna', drop: 'Gaya', cabType: 'Sedan', fare: 2500, status: 'Confirmed' },
+                { id: 'B02', customerName: 'Amit Singh', phone: '8765432109', pickup: 'Patna', drop: 'Muzaffarpur', cabType: 'Ertiga', fare: 2000, status: 'Pending' }
+            ],
+            customers: [
+                { id: 'C01', name: 'Ravi Kumar', phone: '9876543210', city: 'Patna', totalRides: 5, lifetimeSpend: 12500, lastRoute: 'Patna to Gaya' }
+            ],
+            fleet: [
+                { id: 'D01', name: 'Ramesh Kumar', vehicle: 'Maruti Dzire', phone: '9988776655', location: 'Patna', status: 'Available' }
+            ],
+            routes: [
+                { id: "RT001", name: "Patna to Gaya", distance: 105, sedanFare: 2500, suvFare: 3200, innovaFare: 3500 },
+                { id: "RT002", name: "Patna to Muzaffarpur", distance: 75, sedanFare: 2000, suvFare: 2600, innovaFare: 3000 },
+                { id: "RT003", name: "Patna to Darbhanga", distance: 140, sedanFare: 3000, suvFare: 3800, innovaFare: 4200 }
+            ]
+        };
+
+        let appState = { ...defaultData };
+
+        // 1. Tab Switching Engine
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+            }
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                if (link.dataset.target === tabId) {
+                    link.className = "sidebar-link flex items-center space-x-3 bg-amber-500 text-white px-4 py-3 rounded-lg shadow-md transition-colors font-bold";
+                } else {
+                    link.className = "sidebar-link flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg transition-colors font-medium";
+                }
+            });
+        };
+
+        // 2. Fail-Safe Data Loading
+        async function loadAppData() {
+            try {
+                const [metricsRes, bookingsRes, customersRes, driversRes, settingsRes, routesRes] = await Promise.all([
+                    fetch('http://localhost:5000/api/admin/metrics').catch(() => null),
+                    fetch('http://localhost:5000/api/bookings').catch(() => null),
+                    fetch('http://localhost:5000/api/customers').catch(() => null),
+                    fetch('http://localhost:5000/api/drivers').catch(() => null),
+                    fetch('http://localhost:5000/api/settings').catch(() => null),
+                    fetch('http://localhost:5000/api/routes').catch(() => null)
+                ]);
+
+                if (metricsRes && metricsRes.ok) appState.metrics = await metricsRes.json();
+                if (bookingsRes && bookingsRes.ok) appState.bookings = await bookingsRes.json();
+                if (customersRes && customersRes.ok) appState.customers = await customersRes.json();
+                if (driversRes && driversRes.ok) appState.fleet = await driversRes.json();
+                if (routesRes && routesRes.ok) appState.routes = await routesRes.json();
+                if (settingsRes && settingsRes.ok) {
+                    appState.settings = await settingsRes.json();
+                    populateSettings(appState.settings);
+                }
+            } catch (error) {
+                console.warn('Backend is offline. Running securely with fallback dummy data.');
+            }
+            renderApp();
+        }
+
+        function populateSettings(s) {
+            if(!s) return;
+            document.getElementById('setAgencyName').value = s.agencyName || '';
+            document.getElementById('setPhone').value = s.phone || '';
+            document.getElementById('setEmail').value = s.email || '';
+            document.getElementById('setGstin').value = s.gstin || '';
+            document.getElementById('setAddress').value = s.address || '';
+            document.getElementById('setNightAllowance').value = s.nightAllowance || '';
+            document.getElementById('setWhatsapp').value = s.whatsappNumber || '';
+            document.getElementById('setTollPolicy').value = s.tollPolicy || '';
+        }
+
+        async function saveSettings(e) {
+            e.preventDefault();
+            const payload = {
+                agencyName: document.getElementById('setAgencyName').value,
+                phone: document.getElementById('setPhone').value,
+                email: document.getElementById('setEmail').value,
+                gstin: document.getElementById('setGstin').value,
+                address: document.getElementById('setAddress').value,
+                nightAllowance: document.getElementById('setNightAllowance').value,
+                whatsappNumber: document.getElementById('setWhatsapp').value,
+                tollPolicy: document.getElementById('setTollPolicy').value
+            };
+            
+            const currPass = document.getElementById('setCurrPass').value;
+            const newPass = document.getElementById('setNewPass').value;
+            if(currPass && newPass) {
+                payload.password = newPass;
+            }
+
+            try {
+                const res = await fetch('http://localhost:5000/api/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    showToast('Settings updated successfully!');
+                    document.getElementById('setCurrPass').value = '';
+                    document.getElementById('setNewPass').value = '';
+                } else {
+                    alert('Failed to update settings');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error updating settings');
+            }
+        }
+
+        // 3. Render Views
+        function renderApp() {
+            document.getElementById('kpiBookings').innerText = appState.metrics.todayBookings || 0;
+            if (document.getElementById('kpiBookingsChange')) {
+                document.getElementById('kpiBookingsChange').innerText = appState.metrics.bookingsChange || 0;
+            }
+            document.getElementById('kpiActiveDrivers').innerText = appState.metrics.activeDrivers || 0;
+            document.getElementById('kpiTotalDrivers').innerText = appState.metrics.totalDrivers || 0;
+            document.getElementById('kpiRevenue').innerText = (appState.metrics.todayRevenue || 0).toLocaleString('en-IN');
+            if (document.getElementById('kpiRevenueChange')) {
+                document.getElementById('kpiRevenueChange').innerText = appState.metrics.revenueChange || 0;
+            }
+            document.getElementById('kpiPending').innerText = appState.metrics.pendingRequests || 0;
+
+            renderBookings();
+            renderCustomers();
+            renderFleet();
+            renderRoutes();
+            initChart();
+        }
+
+        function renderBookings() {
+            const tbody = document.getElementById('bookingsTableBody');
+            tbody.innerHTML = appState.bookings.map(b => {
+                let statusColor = b.status === 'Confirmed' ? 'text-green-600' : (b.status === 'Pending' ? 'text-amber-500' : 'text-blue-600');
+                const p = b.pickup || '';
+                const d = b.drop || '';
+                const routeStr = p && d ? `${p} to ${d}` : (b.route || 'N/A');
+                return `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4"><p class="font-bold text-slate-900">${b.customerName || b.customer}</p><p class="text-xs text-slate-500">${b.phone}</p></td>
+                    <td class="p-4 text-slate-700 font-medium">${routeStr}</td>
+                    <td class="p-4"><span class="bg-slate-200 px-2 py-1 rounded text-xs font-semibold">${b.cabType || b.type}</span></td>
+                    <td class="p-4 font-bold text-slate-900">₹${b.fare}</td>
+                    <td class="p-4">
+                        <select class="border border-slate-300 rounded px-2 py-1 outline-none font-medium ${statusColor}" onchange="changeStatus('${b.id}', this.value)">
+                            <option value="Pending" ${b.status==='Pending'?'selected':''}>Pending</option>
+                            <option value="Confirmed" ${b.status==='Confirmed'?'selected':''}>Confirmed</option>
+                            <option value="Completed" ${b.status==='Completed'?'selected':''}>Completed</option>
+                        </select>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        function renderCustomers() {
+            const tbody = document.getElementById('customersTableBody');
+            tbody.innerHTML = appState.customers.map(c => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4"><p class="font-bold text-slate-900">${c.name}</p><p class="text-xs text-slate-500">ID: ${c.id}</p></td>
+                    <td class="p-4"><p class="font-medium text-slate-700">${c.phone}</p></td>
+                    <td class="p-4 text-slate-700">${c.city}</p></td>
+                    <td class="p-4"><p class="text-sm font-semibold">Trips: ${c.totalRides || c.trips}</p><p class="text-xs text-green-600 font-bold">₹${c.lifetimeSpend || c.spent}</p></td>
+                    <td class="p-4 text-right space-x-3">
+                        <a href="https://wa.me/91${c.phone}" target="_blank" class="text-green-500 hover:text-green-600"><i class="fab fa-whatsapp text-lg"></i></a>
+                        <a href="tel:+91${c.phone}" class="text-blue-500 hover:text-blue-600"><i class="fas fa-phone text-lg"></i></a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderFleet() {
+            const container = document.getElementById('fleetContainer');
+            container.innerHTML = appState.fleet.map(d => `
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-4 cursor-pointer hover:shadow-md transition-shadow" onclick="openDriverProfile('${d.id}')">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 text-xl font-bold flex-shrink-0">
+                        ${d.name ? d.name.charAt(0) : 'D'}
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-slate-900">${d.name}</h3>
+                            <span class="text-xs font-semibold px-2 py-1 rounded ${d.status === 'Available' ? 'bg-green-100 text-green-700' : (d.status === 'On Trip' ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-700')}">${d.status}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1"><i class="fas fa-car mr-2 text-slate-400"></i>${d.vehicle}</p>
+                        <p class="text-sm text-slate-600 mt-1"><i class="fas fa-phone mr-2 text-slate-400"></i>${d.phone}</p>
+                        <p class="text-sm text-slate-600 mt-1"><i class="fas fa-map-marker-alt mr-2 text-slate-400"></i>${d.location}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRoutes() {
+            const tbody = document.getElementById('routesTableBody');
+            if(!tbody) return;
+            tbody.innerHTML = appState.routes.map(r => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4 font-bold text-slate-900">${r.name}</td>
+                    <td class="p-4 text-slate-700">${r.distance} km</td>
+                    <td class="p-4 font-bold text-slate-900">₹${r.sedanFare}</td>
+                    <td class="p-4 font-bold text-slate-900">₹${r.suvFare}</td>
+                    <td class="p-4 font-bold text-slate-900">₹${r.innovaFare}</td>
+                    <td class="p-4 text-right space-x-2 whitespace-nowrap">
+                        <button onclick="openEditRoute('${r.id}')" class="text-blue-500 hover:text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded transition-colors text-sm font-medium"><i class="fas fa-edit mr-1"></i> Edit</button>
+                        <button onclick="deleteRoute('${r.id}')" class="text-red-500 hover:text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1 rounded transition-colors text-sm font-medium"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        let currentViewDriverId = null;
+
+        window.openDriverProfile = function(id) {
+            const d = appState.fleet.find(x => x.id === id);
+            if (!d) return;
+            currentViewDriverId = id;
+            
+            document.getElementById('vDriverAvatar').innerText = d.name ? d.name.charAt(0).toUpperCase() : 'D';
+            document.getElementById('vDriverName').innerText = d.name;
+            document.getElementById('vDriverPhone').innerText = '+91 ' + d.phone;
+            document.getElementById('vDriverRating').innerText = (d.rating || 'New') + (d.rating !== 'New' ? ' ★' : '');
+            document.getElementById('vDriverTrips').innerText = (d.trips || 0) + ' Trips';
+            
+            document.getElementById('vCallBtn').href = 'tel:+91' + d.phone;
+            document.getElementById('vWaBtn').href = 'https://wa.me/91' + d.phone;
+            
+            document.getElementById('vDriverStatusToggle').value = d.status || 'Available';
+            document.getElementById('vDriverVehicle').innerText = d.vehicle || 'N/A';
+            document.getElementById('vDriverReg').innerText = d.registration || 'N/A';
+            document.getElementById('vDriverLocation').innerText = d.location || 'N/A';
+            document.getElementById('vDriverDL').innerText = d.dlNumber || 'N/A';
+            
+            document.getElementById('viewDriverModal').classList.remove('hidden');
+        };
+
+        window.updateDriverStatus = async function(newStatus) {
+            if (!currentViewDriverId) return;
+            try {
+                await fetch('http://localhost:5000/api/drivers/' + currentViewDriverId + '/status', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                showToast('Driver status updated!');
+                loadAppData();
+            } catch (err) {
+                const d = appState.fleet.find(x => x.id === currentViewDriverId);
+                if(d) d.status = newStatus;
+                showToast('Driver status updated (Offline mode)!');
+                renderFleet();
+            }
+        };
+
+        function initChart() {
+            const canvas = document.getElementById('analyticsChart');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                if (window.myChart) window.myChart.destroy();
+                
+                let gradient = ctx.createLinearGradient(0, 0, 0, canvas.parentElement.offsetHeight || 300);
+                gradient.addColorStop(0, 'rgba(245, 158, 11, 0.5)');
+                gradient.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+
+                window.myChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Trips Completed',
+                            data: appState.metrics.chartData || [12, 19, 15, 25, 22, 30, 28],
+                            borderColor: '#F59E0B',
+                            backgroundColor: gradient,
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#F59E0B',
+                            pointBorderWidth: 2,
+                            pointRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0,0,0,0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        }
+
+        // Global Search
+        document.getElementById('globalSearch').addEventListener('keyup', function(e) {
+            const query = e.target.value.toLowerCase();
+            ['searchBookings', 'searchCustomers', 'searchRoutes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = query;
+                    el.dispatchEvent(new Event('keyup'));
+                }
+            });
+        });
+
+        // Actions
+        window.changeStatus = async function(id, newStatus) {
+            try {
+                await fetch('http://localhost:5000/api/bookings/' + id + '/status', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                showToast('Booking status updated!');
+                loadAppData();
+            } catch (err) {
+                // Fallback
+                const b = appState.bookings.find(x => x.id === id);
+                if(b) b.status = newStatus;
+                showToast('Booking status updated (Offline mode)!');
+                renderBookings();
+            }
+        };
+
+        window.submitNewBooking = async function(e) {
+            e.preventDefault();
+            const customerName = document.getElementById('bookingName').value;
+            const phone = document.getElementById('bookingPhone').value;
+            const pickup = document.getElementById('bookingPickup').value;
+            const drop = document.getElementById('bookingDrop').value;
+            const cabType = document.getElementById('bookingCab').value;
+            const fare = document.getElementById('bookingAmount').value;
+
+            const payload = { customerName, phone, pickup, drop, cabType, fare };
+
+            try {
+                const res = await fetch('http://localhost:5000/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    showToast('Booking created successfully!');
+                    document.getElementById('addBookingModal').classList.add('hidden');
+                    e.target.reset();
+                    loadAppData();
+                } else {
+                    showToast('Failed to create booking.');
+                }
+            } catch (err) {
+                // offline fallback
+                appState.bookings.unshift({
+                    id: 'B' + Date.now(),
+                    ...payload,
+                    status: 'Pending'
+                });
+                appState.metrics.todayBookings++;
+                appState.metrics.todayRevenue += Number(fare);
+                appState.metrics.pendingRequests++;
+                
+                showToast('Booking created (Offline mode)!');
+                document.getElementById('addBookingModal').classList.add('hidden');
+                e.target.reset();
+                renderApp();
+            }
+        };
+
+        window.submitNewDriver = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('newDriverName').value;
+            const phone = document.getElementById('newDriverPhone').value;
+            const vehicle = document.getElementById('newDriverVehicle').value;
+            const category = document.getElementById('newDriverCategory').value;
+            const registration = document.getElementById('newDriverRegistration').value;
+            const location = document.getElementById('newDriverLocation').value;
+            const dlNumber = document.getElementById('newDriverDL').value;
+            const status = document.getElementById('newDriverStatus').value;
+            
+            const payload = { name, phone, vehicle, category, registration, location, dlNumber, status };
+            
+            try {
+                const res = await fetch('http://localhost:5000/api/drivers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    showToast('Driver added successfully!');
+                    document.getElementById('addDriverModal').classList.add('hidden');
+                    e.target.reset();
+                    loadAppData();
+                } else {
+                    showToast('Failed to add driver.');
+                }
+            } catch(err) {
+                appState.fleet.unshift({
+                    id: 'D' + Date.now(),
+                    name, phone, location, status,
+                    vehicle: category ? `${vehicle} - ${category}` : vehicle,
+                    registration,
+                    dlNumber,
+                    trips: 0,
+                    rating: 'New'
+                });
+                document.getElementById('addDriverModal').classList.add('hidden');
+                e.target.reset();
+                renderFleet();
+                showToast('Driver added (Offline mode)!');
+            }
+        };
+
+        window.filterTable = function(inputId, tbodyId) {
+            const filter = document.getElementById(inputId).value.toLowerCase();
+            const trs = document.getElementById(tbodyId).getElementsByTagName('tr');
+            for (let i = 0; i < trs.length; i++) {
+                const text = trs[i].textContent || trs[i].innerText;
+                trs[i].style.display = text.toLowerCase().indexOf(filter) > -1 ? "" : "none";
+            }
+        };
+
+        window.prefillBooking = function(pickup, drop, fare) {
+            document.getElementById('bookingPickup').value = pickup;
+            document.getElementById('bookingDrop').value = drop;
+            document.getElementById('bookingAmount').value = fare;
+            document.getElementById('addBookingModal').classList.remove('hidden');
+        };
+
+        window.showToast = function(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        };
+
+        window.submitNewRoute = async function(e) {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('newRouteName').value,
+                distance: document.getElementById('newRouteDistance').value,
+                sedanFare: document.getElementById('newRouteSedan').value,
+                suvFare: document.getElementById('newRouteSUV').value,
+                innovaFare: document.getElementById('newRouteInnova').value
+            };
+            try {
+                const res = await fetch('http://localhost:5000/api/routes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    showToast('Route added successfully!');
+                    document.getElementById('addRouteModal').classList.add('hidden');
+                    e.target.reset();
+                    loadAppData();
+                } else {
+                    showToast('Failed to add route.');
+                }
+            } catch (err) {
+                payload.id = 'RT' + Date.now();
+                appState.routes.push(payload);
+                renderRoutes();
+                document.getElementById('addRouteModal').classList.add('hidden');
+                e.target.reset();
+                showToast('Route added (Offline mode)!');
+            }
+        };
+
+        window.openEditRoute = function(id) {
+            const r = appState.routes.find(x => x.id === id);
+            if(!r) return;
+            document.getElementById('editRouteId').value = r.id;
+            document.getElementById('editRouteName').value = r.name;
+            document.getElementById('editRouteDistance').value = r.distance;
+            document.getElementById('editRouteSedan').value = r.sedanFare;
+            document.getElementById('editRouteSUV').value = r.suvFare;
+            document.getElementById('editRouteInnova').value = r.innovaFare;
+            document.getElementById('editRouteModal').classList.remove('hidden');
+        };
+
+        window.submitEditRoute = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editRouteId').value;
+            const payload = {
+                name: document.getElementById('editRouteName').value,
+                distance: document.getElementById('editRouteDistance').value,
+                sedanFare: document.getElementById('editRouteSedan').value,
+                suvFare: document.getElementById('editRouteSUV').value,
+                innovaFare: document.getElementById('editRouteInnova').value
+            };
+            try {
+                const res = await fetch('http://localhost:5000/api/routes/' + id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    showToast('Route updated successfully!');
+                    document.getElementById('editRouteModal').classList.add('hidden');
+                    loadAppData();
+                } else {
+                    showToast('Failed to update route.');
+                }
+            } catch (err) {
+                const rIndex = appState.routes.findIndex(x => x.id === id);
+                if(rIndex > -1) {
+                    appState.routes[rIndex] = { ...appState.routes[rIndex], ...payload, id: id };
+                    renderRoutes();
+                }
+                document.getElementById('editRouteModal').classList.add('hidden');
+                showToast('Route updated (Offline mode)!');
+            }
+        };
+
+        window.deleteRoute = async function(id) {
+            if(!confirm('Are you sure you want to delete this route?')) return;
+            try {
+                const res = await fetch('http://localhost:5000/api/routes/' + id, {
+                    method: 'DELETE'
+                });
+                if(res.ok) {
+                    showToast('Route deleted!');
+                    loadAppData();
+                } else {
+                    showToast('Failed to delete route.');
+                }
+            } catch (err) {
+                appState.routes = appState.routes.filter(x => x.id !== id);
+                renderRoutes();
+                showToast('Route deleted (Offline mode)!');
+            }
+        };
+
+        // Initialize
+        window.onload = loadAppData;
+    </script>
+</body>
+</html>

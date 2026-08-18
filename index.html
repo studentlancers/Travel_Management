@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Shyam Tours & Travels | Bihar's Trusted Cab Service</title>
+    <meta name="description" content="24x7 Cab service across all 38 districts of Bihar. Book Sedan, SUV, or Premium cabs.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f59e0b', // amber-500 for a vibrant look
+                        secondary: '#0f172a', // Slate-800
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=2070') center/cover;
+        }
+        .bounce-wa { animation: bounce-custom 2s infinite; }
+        @keyframes bounce-custom {
+            0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+        /* Toast Animation */
+        .toast-enter { animation: slideIn 0.3s forwards; }
+        .toast-leave { animation: slideOut 0.3s forwards; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOut { from { transform: translateX(0); } to { transform: translateX(100%); } }
+        /* Form Highlight Animation */
+        @keyframes highlight-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+            50% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0.3); border-color: #f59e0b; }
+        }
+        .form-highlight {
+            animation: highlight-pulse 1.2s ease-in-out;
+            border: 2px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased selection:bg-primary selection:text-white">
+
+    <!-- 1. Top Banner -->
+    <div class="bg-primary text-white text-sm font-medium py-2 px-4">
+        <div class="container mx-auto flex flex-col sm:flex-row justify-between items-center text-center sm:text-left">
+            <span><i class="fas fa-map-marker-alt mr-2"></i>24x7 Cab service across all 38 districts of Bihar</span>
+            <div class="mt-1 sm:mt-0 space-x-4">
+                <a href="tel:+917061420763" class="hover:text-slate-200 transition"><i class="fas fa-phone mr-1"></i> Call: +91 70614 20763</a>
+                <a href="https://wa.me/917061420763" target="_blank" class="hover:text-slate-200 transition"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modern Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-secondary flex items-center">
+                <i class="fas fa-taxi text-primary text-3xl mr-2"></i>
+                <div class="leading-tight">
+                    Shree Shyam <br><span class="text-sm font-normal text-slate-1000">Tours & Travels</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 items-center font-medium">
+                <a href="#fleet" class="text-slate-500 hover:text-primary transition">Fleet</a>
+                <a href="#pricing" class="text-slate-500 hover:text-primary transition">Pricing</a>
+                <a href="#routes" class="text-slate-500 hover:text-primary transition">Routes</a>
+                <a href="#about" class="text-slate-500 hover:text-primary transition">About</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="tel:+917061420763" class="bg-secondary text-white px-6 py-2 rounded-full font-medium hover:bg-gray-700 transition shadow-lg shadow-slate-300 flex items-center">
+                    <i class="fas fa-phone-alt mr-2 text-primary"></i> Quick Call
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-500 text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-3 shadow-inner absolute w-full left-0 top-full">
+            <a href="#fleet" class="block text-slate-600 hover:text-primary font-medium py-2 border-b border-slate-50">Fleet</a>
+            <a href="#pricing" class="block text-slate-600 hover:text-primary font-medium py-2 border-b border-slate-50">Pricing</a>
+            <a href="#routes" class="block text-slate-600 hover:text-primary font-medium py-2 border-b border-slate-50">Routes</a>
+            <a href="#about" class="block text-slate-600 hover:text-primary font-medium py-2 border-b border-slate-50">About</a>
+            <a href="tel:+917061420763" class="block text-center bg-primary text-white py-2 rounded-lg font-medium mt-2"><i class="fas fa-phone-alt mr-2"></i> Quick Call</a>
+        </div>
+    </header>
+
+    <!-- 3. Hero Section -->
+    <section class="hero-bg relative pt-20 pb-24 md:pt-32 md:pb-32 flex items-center min-h-[80vh]">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                
+                <!-- Hero Content -->
+                <div class="w-full md:w-1/2 text-white" data-aos="fade-right" data-aos-duration="1000">
+                    <span class="inline-block py-1 px-3 rounded-full bg-primary/20 border border-primary/50 text-primary font-semibold text-sm mb-4">
+                        Welcome to Bihar's Finest
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                        Dil Se Bihari - <br><span class="text-primary">Bihar's Trusted</span> Cab Service
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-8 max-w-lg">
+                        Experience safe, reliable, and comfortable outstation and local rides. Professional drivers, sanitized cars, transparent pricing.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3 text-xl"></i> On-time Pickup Guarantee</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3 text-xl"></i> Transparent Billing - No Hidden Costs</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3 text-xl"></i> Clean & Sanitized Vehicles</li>
+                    </ul>
+                </div>
+
+                <!-- Booking Form Card -->
+                <div class="w-full md:w-5/12 max-w-md" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div id="booking-form-container" class="bg-white rounded-2xl p-8 shadow-2xl relative overflow-hidden transition-all duration-300 border-2 border-transparent">
+                        <!-- Decorative element -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full -z-10"></div>
+                        
+                        <h3 class="text-2xl font-bold text-secondary mb-6 text-center">Book Your Ride</h3>
+                        
+                        <form id="booking-form" action="#" method="POST" class="space-y-4" novalidate>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-map-marker-alt text-slate-400"></i>
+                                </div>
+                                <input type="text" id="pickup" placeholder="Pickup Location" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition bg-slate-100 focus:bg-white text-slate-900" required>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-location-dot text-primary"></i>
+                                </div>
+                                <input type="text" id="drop" placeholder="Drop Location" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition bg-slate-100 focus:bg-white text-slate-900" required>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-car text-slate-400"></i>
+                                </div>
+                                <select id="carType" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition bg-slate-100 focus:bg-white text-slate-900 appearance-none" required>
+                                    <option value="" disabled selected>Select Car Type</option>
+                                    <option value="Sedan">Sedan (4+1 Dzire/Etios)</option>
+                                    <option value="SUV">SUV (6+1 Ertiga)</option>
+                                    <option value="Premium">Premium (7+1 Innova)</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-chevron-down text-slate-400 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-phone text-slate-400"></i>
+                                </div>
+                                <input type="tel" id="phone" placeholder="Mobile Number" pattern="[0-9]{10}" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition bg-slate-100 focus:bg-white text-slate-900" required>
+                            </div>
+                            <button type="submit" id="main-submit-btn" class="w-full bg-primary hover:bg-amber-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 transform hover:-translate-y-1 shadow-lg shadow-amber-500/30">
+                                Get Estimate & Book
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Animated Fleet Section -->
+    <section id="fleet" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Our Premium Fleet</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-500 max-w-2xl mx-auto">Choose from our wide range of well-maintained vehicles tailored to your travel needs and comfort.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Sedan -->
+                <div class="bg-slate-100 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:scale-[1.02] transform transition-all duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 bg-slate-200 overflow-hidden relative">
+                        <!-- Placeholder for Car Image, using generic unsplash car for demo -->
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" alt="Sedan Car" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-secondary text-xs font-bold px-3 py-1 rounded-full shadow">
+                            Best for Couples
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-secondary mb-1">Sedan</h3>
+                        <p class="text-primary font-medium mb-4">Swift Dzire / Etios</p>
+                        <div class="flex justify-between items-center text-sm text-slate-500 mb-6">
+                            <span><i class="fas fa-users mr-1"></i> 4+1 Seats</span>
+                            <span><i class="fas fa-suitcase mr-1"></i> 2 Bags</span>
+                            <span><i class="fas fa-snowflake mr-1"></i> AC</span>
+                        </div>
+                        <button onclick="triggerBooking(null, null, 'Sedan')" class="block w-full text-center border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-2 rounded-lg transition">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- SUV -->
+                <div class="bg-slate-100 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 group relative transform md:-translate-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 left-0 w-full bg-primary text-white text-center text-xs font-bold py-1 z-10">
+                        MOST POPULAR
+                    </div>
+                    <div class="h-48 bg-slate-200 overflow-hidden relative mt-6 md:mt-0">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="SUV Car" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 pt-6 md:pt-0">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-secondary mb-1">SUV</h3>
+                        <p class="text-primary font-medium mb-4">Maruti Ertiga</p>
+                        <div class="flex justify-between items-center text-sm text-slate-500 mb-6">
+                            <span><i class="fas fa-users mr-1"></i> 6+1 Seats</span>
+                            <span><i class="fas fa-suitcase mr-1"></i> 3 Bags</span>
+                            <span><i class="fas fa-snowflake mr-1"></i> AC</span>
+                        </div>
+                        <button onclick="triggerBooking(null, null, 'SUV')" class="block w-full text-center bg-primary text-white hover:bg-amber-600 font-semibold py-2 rounded-lg transition shadow-md shadow-amber-500/30">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Premium -->
+                <div class="bg-slate-100 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:scale-[1.02] transform transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80" alt="Toyota Innova Crysta" class="w-full h-48 object-cover rounded-t-2xl group-hover:scale-110 transition duration-500">
+                         <div class="absolute top-4 right-4 bg-slate-900/90 backdrop-blur text-yellow-400 text-xs font-bold px-3 py-1 rounded-full shadow flex items-center">
+                            <i class="fas fa-star mr-1 text-[10px]"></i> Luxury
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-secondary mb-1">Premium</h3>
+                        <p class="text-primary font-medium mb-4">Innova Crysta</p>
+                        <div class="flex justify-between items-center text-sm text-slate-500 mb-6">
+                            <span><i class="fas fa-users mr-1"></i> 7+1 Seats</span>
+                            <span><i class="fas fa-suitcase mr-1"></i> 4 Bags</span>
+                            <span><i class="fas fa-snowflake mr-1"></i> AC</span>
+                        </div>
+                        <button onclick="triggerBooking(null, null, 'Premium')" class="block w-full text-center border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-2 rounded-lg transition">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Pricing Section -->
+    <section id="pricing" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Transparent Pricing</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-500 max-w-2xl mx-auto">Affordable per-km rates and fixed package fare cards for your journey.</p>
+                
+                <!-- Pricing Tabs -->
+                <div class="flex justify-center mt-8">
+                    <div class="inline-flex bg-white rounded-lg p-1 shadow-sm border border-slate-200">
+                        <button id="tab-per-km" onclick="switchPricingTab('per-km')" class="px-6 py-2 rounded-md bg-primary text-white font-medium text-sm transition shadow-sm">Per KM Fares</button>
+                        <button id="tab-outstation" onclick="switchPricingTab('outstation')" class="px-6 py-2 rounded-md text-slate-600 font-medium text-sm hover:text-primary transition">Outstation Packages</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Per KM View -->
+            <div id="view-per-km" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Sedan Pricing -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-xl font-bold text-secondary mb-2">Sedan</h3>
+                    <p class="text-slate-500 mb-6">Dzire, Etios</p>
+                    <div class="text-4xl font-extrabold text-primary mb-2">₹10<span class="text-lg text-slate-500 font-medium">/km</span></div>
+                    <p class="text-sm text-slate-400 mb-6">Min 250km/day</p>
+                    <ul class="text-left space-y-3 mb-8 text-slate-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> AC Included</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Expert Driver</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> 4+1 Seating</li>
+                    </ul>
+                    <button onclick="triggerBooking(null, null, 'Sedan')" class="block w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-2 rounded-lg transition">Book Now</button>
+                </div>
+                <!-- SUV Pricing -->
+                <div class="bg-secondary rounded-2xl shadow-xl p-8 border border-slate-700 text-center relative transform md:-translate-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-full">POPULAR</div>
+                    <h3 class="text-xl font-bold text-white mb-2">SUV</h3>
+                    <p class="text-slate-400 mb-6">Ertiga, Bolero</p>
+                    <div class="text-4xl font-extrabold text-white mb-2">₹14<span class="text-lg text-slate-400 font-medium">/km</span></div>
+                    <p class="text-sm text-slate-400 mb-6">Min 250km/day</p>
+                    <ul class="text-left space-y-3 mb-8 text-slate-300">
+                        <li><i class="fas fa-check text-primary mr-2"></i> AC Included</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> Extra Luggage Space</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> 6+1 Seating</li>
+                    </ul>
+                    <button onclick="triggerBooking(null, null, 'SUV')" class="block w-full bg-primary text-white hover:bg-amber-600 font-semibold py-2 rounded-lg transition">Book Now</button>
+                </div>
+                <!-- Premium Pricing -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-xl font-bold text-secondary mb-2">Premium SUV</h3>
+                    <p class="text-slate-500 mb-6">Innova Crysta</p>
+                    <div class="text-4xl font-extrabold text-primary mb-2">₹18<span class="text-lg text-slate-500 font-medium">/km</span></div>
+                    <p class="text-sm text-slate-400 mb-6">Min 250km/day</p>
+                    <ul class="text-left space-y-3 mb-8 text-slate-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Luxury Comfort</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Premium Interiors</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> 7+1 Seating</li>
+                    </ul>
+                    <button onclick="triggerBooking(null, null, 'Premium')" class="block w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-2 rounded-lg transition">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Outstation Packages View -->
+            <div id="view-outstation" class="grid grid-cols-1 md:grid-cols-3 gap-8 hidden">
+                <!-- Sedan Package -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-xl font-bold text-secondary mb-2">Sedan Package</h3>
+                    <p class="text-slate-500 mb-6">Dzire, Etios</p>
+                    <div class="text-4xl font-extrabold text-primary mb-2">₹2500<span class="text-lg text-slate-500 font-medium">/day</span></div>
+                    <p class="text-sm text-slate-400 mb-6">Includes 250km limit</p>
+                    <ul class="text-left space-y-3 mb-8 text-slate-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> AC Included</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Driver Allowance: Extra</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> 4+1 Seating</li>
+                    </ul>
+                    <button onclick="triggerBooking(null, null, 'Sedan')" class="block w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-2 rounded-lg transition">Book Now</button>
+                </div>
+                <!-- SUV Package -->
+                <div class="bg-secondary rounded-2xl shadow-xl p-8 border border-slate-700 text-center relative transform md:-translate-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-full">POPULAR</div>
+                    <h3 class="text-xl font-bold text-white mb-2">SUV Package</h3>
+                    <p class="text-slate-400 mb-6">Ertiga, Bolero</p>
+                    <div class="text-4xl font-extrabold text-white mb-2">₹3500<span class="text-lg text-slate-400 font-medium">/day</span></div>
+                    <p class="text-sm text-slate-400 mb-6">Includes 250km limit</p>
+                    <ul class="text-left space-y-3 mb-8 text-slate-300">
+                        <li><i class="fas fa-check text-primary mr-2"></i> AC Included</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> Extra Luggage Space</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> 6+1 Seating</li>
+                    </ul>
+                    <button onclick="triggerBooking(null, null, 'SUV')" class="block w-full bg-primary text-white hover:bg-amber-600 font-semibold py-2 rounded-lg transition">Book Now</button>
+                </div>
+                <!-- Premium Package -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-xl font-bold text-secondary mb-2">Premium Package</h3>
+                    <p class="text-slate-500 mb-6">Innova Crysta</p>
+                    <div class="text-4xl font-extrabold text-primary mb-2">₹4500<span class="text-lg text-slate-500 font-medium">/day</span></div>
+                    <p class="text-sm text-slate-400 mb-6">Includes 250km limit</p>
+                    <ul class="text-left space-y-3 mb-8 text-slate-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Luxury Comfort</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Premium Interiors</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> 7+1 Seating</li>
+                    </ul>
+                    <button onclick="triggerBooking(null, null, 'Premium')" class="block w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-2 rounded-lg transition">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Route Pricing Table (Routes Section) -->
+    <section id="routes" class="py-20 bg-slate-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Popular Routes from Patna</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-500">Fixed fares for major destinations across Bihar including Airport transfers.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-secondary text-white text-lg">
+                                <th class="p-4 md:p-5 font-semibold">Route (One Way)</th>
+                                <th class="p-4 md:p-5 font-semibold">Distance</th>
+                                <th class="p-4 md:p-5 font-semibold text-center">Sedan</th>
+                                <th class="p-4 md:p-5 font-semibold text-center">SUV (Ertiga)</th>
+                                <th class="p-4 md:p-5 font-semibold text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr class="border-b border-slate-100 hover:bg-orange-50 transition">
+                                <td class="p-4 md:p-5 font-medium flex items-center"><i class="fas fa-location-arrow text-primary mr-3"></i> Patna to Gaya</td>
+                                <td class="p-4 md:p-5 text-slate-1000">~105 km</td>
+                                <td class="p-4 md:p-5 text-center font-semibold">₹ 2,500*</td>
+                                <td class="p-4 md:p-5 text-center font-semibold text-primary">₹ 3,200*</td>
+                                <td class="p-4 md:p-5 text-center">
+                                    <button onclick="triggerBooking('Patna', 'Gaya', 'Sedan')" class="bg-primary text-white text-xs font-bold px-3 py-1 rounded hover:bg-amber-600 transition mb-1">Book Sedan</button><br>
+                                    <button onclick="triggerBooking('Patna', 'Gaya', 'SUV')" class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded hover:bg-slate-700 transition">Book SUV</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-orange-50 transition">
+                                <td class="p-4 md:p-5 font-medium flex items-center"><i class="fas fa-location-arrow text-primary mr-3"></i> Patna to Muzaffarpur</td>
+                                <td class="p-4 md:p-5 text-slate-1000">~75 km</td>
+                                <td class="p-4 md:p-5 text-center font-semibold">₹ 2,000*</td>
+                                <td class="p-4 md:p-5 text-center font-semibold text-primary">₹ 2,800*</td>
+                                <td class="p-4 md:p-5 text-center">
+                                    <button onclick="triggerBooking('Patna', 'Muzaffarpur', 'Sedan')" class="bg-primary text-white text-xs font-bold px-3 py-1 rounded hover:bg-amber-600 transition mb-1">Book Sedan</button><br>
+                                    <button onclick="triggerBooking('Patna', 'Muzaffarpur', 'SUV')" class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded hover:bg-slate-700 transition">Book SUV</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-orange-50 transition">
+                                <td class="p-4 md:p-5 font-medium flex items-center"><i class="fas fa-location-arrow text-primary mr-3"></i> Patna to Bhagalpur</td>
+                                <td class="p-4 md:p-5 text-slate-1000">~250 km</td>
+                                <td class="p-4 md:p-5 text-center font-semibold">₹ 4,500*</td>
+                                <td class="p-4 md:p-5 text-center font-semibold text-primary">₹ 5,500*</td>
+                                <td class="p-4 md:p-5 text-center">
+                                    <button onclick="triggerBooking('Patna', 'Bhagalpur', 'Sedan')" class="bg-primary text-white text-xs font-bold px-3 py-1 rounded hover:bg-amber-600 transition mb-1">Book Sedan</button><br>
+                                    <button onclick="triggerBooking('Patna', 'Bhagalpur', 'SUV')" class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded hover:bg-slate-700 transition">Book SUV</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-orange-50 transition">
+                                <td class="p-4 md:p-5 font-medium flex items-center"><i class="fas fa-location-arrow text-primary mr-3"></i> Patna to Darbhanga</td>
+                                <td class="p-4 md:p-5 text-slate-1000">~140 km</td>
+                                <td class="p-4 md:p-5 text-center font-semibold">₹ 3,000*</td>
+                                <td class="p-4 md:p-5 text-center font-semibold text-primary">₹ 3,800*</td>
+                                <td class="p-4 md:p-5 text-center">
+                                    <button onclick="triggerBooking('Patna', 'Darbhanga', 'Sedan')" class="bg-primary text-white text-xs font-bold px-3 py-1 rounded hover:bg-amber-600 transition mb-1">Book Sedan</button><br>
+                                    <button onclick="triggerBooking('Patna', 'Darbhanga', 'SUV')" class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded hover:bg-slate-700 transition">Book SUV</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-orange-50 transition">
+                                <td class="p-4 md:p-5 font-medium flex items-center"><i class="fas fa-plane text-primary mr-3"></i> Patna Airport Transfers</td>
+                                <td class="p-4 md:p-5 text-slate-1000">Local</td>
+                                <td class="p-4 md:p-5 text-center font-semibold">₹ 600*</td>
+                                <td class="p-4 md:p-5 text-center font-semibold text-primary">₹ 800*</td>
+                                <td class="p-4 md:p-5 text-center">
+                                    <button onclick="triggerBooking('Patna Airport', 'Local City', 'Sedan')" class="bg-primary text-white text-xs font-bold px-3 py-1 rounded hover:bg-amber-600 transition mb-1">Book Sedan</button><br>
+                                    <button onclick="triggerBooking('Patna Airport', 'Local City', 'SUV')" class="bg-secondary text-white text-xs font-bold px-3 py-1 rounded hover:bg-slate-700 transition">Book SUV</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-100 p-4 text-xs text-slate-1000 italic text-center">
+                    * Estimated starting prices. Toll & Parking charges extra as applicable.
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="tel:+917061420763" class="inline-flex items-center justify-center bg-white border border-slate-300 text-secondary hover:text-primary hover:border-primary px-8 py-3 rounded-full font-medium transition duration-300 shadow-sm">
+                    Call for Custom Routes <i class="fas fa-phone-alt ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="About Shree Shyam Tours" class="rounded-2xl shadow-xl w-full h-auto object-cover max-h-[400px]">
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">About Shree Shyam Tours & Travels</h2>
+                    <div class="w-20 h-1 bg-primary mb-6"></div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        With years of experience serving the heart of Bihar, we pride ourselves on being the most reliable cab service provider across all 38 districts. From airport pickups to intercity long drives, our focus is always on your comfort and safety.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-shield-alt text-primary mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-secondary">High Safety Standards</h4>
+                                <p class="text-sm text-slate-500">All drivers are background verified, and our vehicles undergo regular maintenance and sanitization.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-headset text-primary mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-secondary">24x7 Support</h4>
+                                <p class="text-sm text-slate-500">We are always available to help you. Our customer support is just a call or message away.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-file-invoice-dollar text-primary mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-secondary">GST Invoices Available</h4>
+                                <p class="text-sm text-slate-500">Perfect for corporate travels. We provide transparent billing with valid GST invoices (GSTIN: 10IBKPK5574A1ZV).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Modern Footer -->
+    <footer class="bg-secondary text-white pt-16 pb-8 border-t-4 border-primary">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Brand Info -->
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="text-2xl font-bold text-white flex items-center mb-4">
+                        <i class="fas fa-taxi text-primary text-3xl mr-2"></i>
+                        <div class="leading-tight">
+                            Shree Shyam <br><span class="text-sm font-normal text-slate-400">Tours & Travels</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-sm mb-6">
+                        Bihar's most trusted cab service providing safe, comfortable, and affordable outstation and local travel solutions.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com/shreeshyamtravels" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/shreeshyamtravels" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/shreeshyamtravels" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b-2 border-gray-700 inline-block pb-1">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="hover:text-primary transition"><i class="fas fa-angle-right mr-2 text-primary"></i> Home</a></li>
+                        <li><a href="#fleet" class="hover:text-primary transition"><i class="fas fa-angle-right mr-2 text-primary"></i> Our Fleet</a></li>
+                        <li><a href="#pricing" class="hover:text-primary transition"><i class="fas fa-angle-right mr-2 text-primary"></i> Tariff & Pricing</a></li>
+                        <li><a href="#" onclick="openModal('terms-modal'); return false;" class="hover:text-primary transition"><i class="fas fa-angle-right mr-2 text-primary"></i> Terms & Conditions</a></li>
+                        <li><a href="#" onclick="openModal('privacy-modal'); return false;" class="hover:text-primary transition"><i class="fas fa-angle-right mr-2 text-primary"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b-2 border-gray-700 inline-block pb-1">Services</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><span onclick="triggerBooking(null, 'Outstation Booking', '')" class="hover:text-white transition cursor-pointer"><i class="fas fa-check text-primary mr-2"></i> Outstation Cabs</span></li>
+                        <li><span onclick="triggerBooking(null, 'Local Rental', '')" class="hover:text-white transition cursor-pointer"><i class="fas fa-check text-primary mr-2"></i> Local Rentals</span></li>
+                        <li><span onclick="triggerBooking('Patna Airport', '', '')" class="hover:text-white transition cursor-pointer"><i class="fas fa-check text-primary mr-2"></i> Airport Transfers</span></li>
+                        <li><span onclick="triggerBooking(null, 'Corporate Booking', '')" class="hover:text-white transition cursor-pointer"><i class="fas fa-check text-primary mr-2"></i> Corporate Tie-ups</span></li>
+                        <li><span onclick="triggerBooking(null, 'Wedding Booking', '')" class="hover:text-white transition cursor-pointer"><i class="fas fa-check text-primary mr-2"></i> Wedding Packages</span></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b-2 border-gray-700 inline-block pb-1">Contact Us</h4>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3 text-lg"></i>
+                            <span>Patna, Bihar<br>Serving all 38 districts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3 text-lg"></i>
+                            <a href="tel:+917061420763" class="hover:text-white text-lg font-semibold">+91 70614 20763</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3 text-lg"></i>
+                            <a href="mailto:info@shreeshyamtravels.com" class="hover:text-white">info@shreeshyamtravels.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-1000">
+                <p>&copy; 2024 Shree Shyam Tours & Travels. All Rights Reserved.</p>
+                <div class="mt-4 md:mt-0 px-4 py-2 bg-slate-900 rounded-lg border border-gray-700 font-mono text-xs cursor-pointer hover:bg-slate-800 transition" onclick="copyGST()">
+                    GSTIN: <span id="gst-text" class="text-slate-300">10IBKPK5574A1ZV</span> <i class="far fa-copy ml-2 text-slate-500"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-4">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/917061420763?text=Hi%20Shree%20Shyam%20Travels!%20I%20am%20looking%20for%20a%20cab." target="_blank" class="relative w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-[#128C7E] transition bounce-wa hover:scale-110" aria-label="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+            <span class="absolute top-0 right-0 flex h-4 w-4">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-white"></span>
+            </span>
+        </a>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 flex items-center">
+        <i class="fas fa-check-circle mr-2 text-xl"></i>
+        <div>
+            <h4 class="font-bold text-sm">Success!</h4>
+            <p class="text-xs">Your ride request has been received. We will call you shortly.</p>
+        </div>
+    </div>
+
+    <!-- Info Modals (Terms & Privacy) -->
+    <div id="info-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-lg w-full transform scale-95 transition-transform duration-300 relative border border-white/40 max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4 border-b pb-4">
+                <h3 id="info-modal-title" class="text-2xl font-bold text-slate-800"></h3>
+                <button onclick="closeInfoModal()" class="text-slate-400 hover:text-slate-600 text-2xl focus:outline-none">&times;</button>
+            </div>
+            <div id="info-modal-content" class="text-slate-600 text-sm space-y-4 overflow-y-auto pr-2">
+                <!-- Content injected via JS -->
+            </div>
+            <div class="mt-6 pt-4 border-t">
+                <button onclick="closeInfoModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0">
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 md:p-8 max-w-sm w-full transform scale-95 transition-transform duration-300 relative border border-white/40">
+            <div class="flex justify-center mb-4">
+                <div class="w-16 h-16 rounded-full bg-green-100 text-green-500 flex items-center justify-center text-3xl animate-pulse">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-800 text-center mb-2">Booking Request Received!</h3>
+            <p class="text-slate-500 text-center text-sm mb-6">Your details have been captured. Confirm via WhatsApp to get your estimate instantly.</p>
+            
+            <div class="bg-slate-50 rounded-xl p-4 mb-6 space-y-3 border border-slate-100 text-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500"><i class="fas fa-phone mr-2"></i>Phone:</span>
+                    <span id="modal-phone" class="font-semibold text-slate-800"></span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500"><i class="fas fa-route mr-2"></i>Route:</span>
+                    <span id="modal-route" class="font-semibold text-slate-800 text-right line-clamp-2"></span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500"><i class="fas fa-car mr-2"></i>Cab:</span>
+                    <span id="modal-cab" class="font-semibold text-slate-800"></span>
+                </div>
+            </div>
+            
+            <div class="space-y-3">
+                <a id="modal-wa-btn" href="#" target="_blank" class="w-full flex items-center justify-center bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-green-500/30">
+                    <i class="fab fa-whatsapp mr-2 text-lg"></i> Confirm on WhatsApp
+                </a>
+                <button id="modal-close-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animation library
+        AOS.init({
+            once: true, // whether animation should happen only once - while scrolling down
+            offset: 100, // offset (in px) from the original trigger point
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Form Validation and Submission
+        const form = document.getElementById('booking-form');
+        const modal = document.getElementById('success-modal');
+        const modalContent = modal.querySelector('div');
+        const closeBtn = document.getElementById('modal-close-btn');
+        const mainSubmitBtn = document.getElementById('main-submit-btn');
+
+        const inputs = [
+            document.getElementById('pickup'),
+            document.getElementById('drop'),
+            document.getElementById('carType'),
+            document.getElementById('phone')
+        ];
+
+        // Dynamic Submit Button Text
+        document.getElementById('carType').addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val === 'Sedan') mainSubmitBtn.textContent = 'Book Sedan @ ₹10/km';
+            else if (val === 'SUV') mainSubmitBtn.textContent = 'Book SUV @ ₹14/km';
+            else if (val === 'Premium') mainSubmitBtn.textContent = 'Book Premium @ ₹18/km';
+            else mainSubmitBtn.textContent = 'Get Estimate & Book';
+        });
+
+        // Clear error styling on input
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                input.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+                input.classList.add('border-slate-200');
+            });
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                let valid = true;
+                if (!input.value.trim()) valid = false;
+                if (input.id === 'phone' && !/^[0-9]{10}$/.test(input.value.trim())) valid = false;
+                
+                if (!valid) {
+                    isValid = false;
+                    input.classList.remove('border-slate-200');
+                    input.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+                }
+            });
+
+            if (!isValid) return;
+
+            const pickup = document.getElementById('pickup').value.trim();
+            const drop = document.getElementById('drop').value.trim();
+            const carType = document.getElementById('carType').value;
+            const phone = document.getElementById('phone').value.trim();
+
+            const fareMap = { 'Sedan': 2500, 'SUV': 3500, 'Premium': 4500 };
+            const estimatedFare = fareMap[carType] || 2500;
+
+            const originalText = mainSubmitBtn.textContent;
+            mainSubmitBtn.textContent = 'Booking...';
+            mainSubmitBtn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerName: "Guest User",
+                        phone: phone,
+                        pickup: pickup,
+                        drop: drop,
+                        cabType: carType,
+                        fare: estimatedFare
+                    })
+                });
+
+                if (!response.ok) throw new Error('Failed to create booking');
+                const data = await response.json();
+                const bookingId = data.booking.id;
+
+                // Update Modal Content
+                document.getElementById('modal-phone').textContent = phone;
+                document.getElementById('modal-route').textContent = `${pickup} ➔ ${drop}`;
+                document.getElementById('modal-cab').textContent = `${carType} (ID: ${bookingId}, Est. ₹${estimatedFare})`;
+
+                // Prepare WhatsApp link
+                const waMsg = `Hi Shree Shyam Travels! I booked a cab.%0A%0A*Booking ID:* ${bookingId}%0A*Pickup:* ${pickup}%0A*Drop:* ${drop}%0A*Car Type:* ${carType}%0A*Phone:* ${phone}%0A*Est Fare:* ₹${estimatedFare}`;
+                document.getElementById('modal-wa-btn').href = `https://wa.me/917061420763?text=${waMsg}`;
+
+                // Show Modal
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.classList.add('opacity-100', 'flex');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                }, 10);
+            } catch (err) {
+                console.error(err);
+                alert("Failed to create booking. Please try calling us.");
+            } finally {
+                mainSubmitBtn.textContent = originalText;
+                mainSubmitBtn.disabled = false;
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                form.reset();
+            }, 300);
+        });
+
+        // Trigger Booking Interactivity
+        window.triggerBooking = function(pickup, drop, carType) {
+            const formContainer = document.getElementById('booking-form-container');
+            const pickupInput = document.getElementById('pickup');
+            const dropInput = document.getElementById('drop');
+            const carTypeSelect = document.getElementById('carType');
+
+            // Scroll smoothly to form
+            formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Apply highlight animation
+            formContainer.classList.remove('form-highlight');
+            // Trigger reflow to restart animation
+            void formContainer.offsetWidth; 
+            formContainer.classList.add('form-highlight');
+            
+            // Remove highlight class after animation completes (1.2s)
+            setTimeout(() => {
+                formContainer.classList.remove('form-highlight');
+            }, 1200);
+
+            // Pre-fill values
+            if (pickup) pickupInput.value = pickup;
+            if (drop) dropInput.value = drop;
+            if (carType) {
+                carTypeSelect.value = carType;
+                carTypeSelect.dispatchEvent(new Event('change'));
+            }
+            
+            // Focus on phone input if pickup and drop are filled
+            if (pickup && drop) {
+                document.getElementById('phone').focus();
+            } else {
+                pickupInput.focus();
+            }
+        };
+
+        // Pricing Tabs Logic
+        window.switchPricingTab = function(tabName) {
+            const tabPerKmBtn = document.getElementById('tab-per-km');
+            const tabOutstationBtn = document.getElementById('tab-outstation');
+            const viewPerKm = document.getElementById('view-per-km');
+            const viewOutstation = document.getElementById('view-outstation');
+
+            if (tabName === 'per-km') {
+                tabPerKmBtn.classList.replace('text-slate-600', 'text-white');
+                tabPerKmBtn.classList.replace('hover:text-primary', 'bg-primary');
+                tabPerKmBtn.classList.add('bg-primary');
+                
+                tabOutstationBtn.classList.replace('text-white', 'text-slate-600');
+                tabOutstationBtn.classList.remove('bg-primary');
+                tabOutstationBtn.classList.add('hover:text-primary');
+                
+                viewPerKm.classList.remove('hidden');
+                viewOutstation.classList.add('hidden');
+            } else {
+                tabOutstationBtn.classList.replace('text-slate-600', 'text-white');
+                tabOutstationBtn.classList.replace('hover:text-primary', 'bg-primary');
+                tabOutstationBtn.classList.add('bg-primary');
+                
+                tabPerKmBtn.classList.replace('text-white', 'text-slate-600');
+                tabPerKmBtn.classList.remove('bg-primary');
+                tabPerKmBtn.classList.add('hover:text-primary');
+                
+                viewOutstation.classList.remove('hidden');
+                viewPerKm.classList.add('hidden');
+            }
+        };
+
+        // Copy GST Function
+        window.copyGST = function() {
+            navigator.clipboard.writeText('10IBKPK5574A1ZV').then(() => {
+                showToast('GSTIN Copied to clipboard!', 'info');
+            });
+        };
+
+        // Reusable Toast Function
+        window.showToast = function(message, type='success') {
+            const toast = document.getElementById('toast');
+            toast.querySelector('p').textContent = message;
+            toast.classList.remove('hidden', 'toast-leave');
+            toast.classList.add('toast-enter');
+            
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-leave');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        };
+
+        // Info Modals Logic
+        const infoModal = document.getElementById('info-modal');
+        const infoModalContent = infoModal.querySelector('div.bg-white');
+        
+        window.openModal = function(type) {
+            const titleEl = document.getElementById('info-modal-title');
+            const contentEl = document.getElementById('info-modal-content');
+            
+            if (type === 'terms-modal') {
+                titleEl.textContent = 'Terms & Conditions';
+                contentEl.innerHTML = `
+                    <p><strong>1. Cancellation Policy:</strong> Free cancellation up to 24 hours before the journey. Later cancellations may incur a nominal fee.</p>
+                    <p><strong>2. Toll Tax & Parking:</strong> Extra as applicable at actuals. Not included in base fare.</p>
+                    <p><strong>3. GST:</strong> Fares are exclusive of 5% GST unless specified.</p>
+                    <p><strong>4. Kilometers & Time:</strong> Calculation starts and ends at the garage/pickup location based on standard packages.</p>
+                `;
+            } else if (type === 'privacy-modal') {
+                titleEl.textContent = 'Privacy Policy';
+                contentEl.innerHTML = `
+                    <p>We value your privacy. Information collected during booking (name, phone, locations) is strictly used for service fulfillment.</p>
+                    <p>We do not share, sell, or rent your personal information to third parties.</p>
+                    <p>For deletion of records, please contact us at info@shreeshyamtravels.com.</p>
+                `;
+            }
+            
+            infoModal.classList.remove('hidden');
+            setTimeout(() => {
+                infoModal.classList.remove('opacity-0');
+                infoModal.classList.add('opacity-100', 'flex');
+                infoModalContent.classList.remove('scale-95');
+                infoModalContent.classList.add('scale-100');
+            }, 10);
+        };
+        
+        window.closeInfoModal = function() {
+            infoModal.classList.remove('opacity-100');
+            infoModal.classList.add('opacity-0');
+            infoModalContent.classList.remove('scale-100');
+            infoModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                infoModal.classList.add('hidden');
+                infoModal.classList.remove('flex');
+            }, 300);
+        };
+    </script>
+</body>
+</html>
+
